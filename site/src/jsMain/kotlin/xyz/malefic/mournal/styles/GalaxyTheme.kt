@@ -44,20 +44,20 @@ object GalaxyTheme {
     val silver = rgba(230, 230, 250)
 
     // Component Colors (derived from core colors)
-    val pageBackground = deepPurple.dim(0.9f)
-    val pagePanel = deepPurple.dim(0.8f)
-    val pagePanelMuted = deepPurple.dim(0.75f)
-    val panelBorder = cosmicBlue.dim(0.5f)
+    val pageBackground = deepPurple.shade(0.9f)
+    val pagePanel = deepPurple.shade(0.8f)
+    val pagePanelMuted = deepPurple.shade(0.75f)
+    val panelBorder = cosmicBlue.shade(0.5f)
     val textPrimary = silver.tint(0.05f)
-    val textSecondary = silver.desaturate(0.3f).dim(0.2f)
+    val textSecondary = silver.desaturate(0.3f).shade(0.2f)
 
     // Color Variants for Interactive Elements
-    val sidebarBackground = deepPurple.dim(0.95f)
-    val navItemCurrentBg = cosmicBlue.dim(0.55f)
-    val navItemInactiveBg = deepPurple.dim(0.7f)
+    val sidebarBackground = deepPurple.shade(0.95f)
+    val navItemCurrentBg = cosmicBlue.shade(0.55f)
+    val navItemInactiveBg = deepPurple.shade(0.7f)
     val navItemCurrentText = lavender.tint(0.15f)
     val navItemInactiveText = silver.desaturate(0.4f)
-    val inputBackground = deepPurple.dim(0.7f)
+    val inputBackground = deepPurple.shade(0.7f)
     val silverAccent = silver.withAlpha(0.15f)
 
     // Error/Status Colors
@@ -65,12 +65,12 @@ object GalaxyTheme {
 
     // Shadow & Glow Colors (with transparency)
     val lavenderGlow = lavender.withAlpha(0.45f)
-    val lavenderShadow = lavender.dim(0.3f).withAlpha(0.25f)
-    val cosmicBlueShadow = cosmicBlue.dim(0.4f).withAlpha(0.26f)
+    val lavenderShadow = lavender.shade(0.3f).withAlpha(0.25f)
+    val cosmicBlueShadow = cosmicBlue.shade(0.4f).withAlpha(0.26f)
     val cosmicBlueGlow = cosmicBlue.withAlpha(0.22f)
-    val pageBackgroundFaint = deepPurple.dim(0.9f).withAlpha(0.08f)
-    val pageBackgroundFainter = deepPurple.dim(0.9f).withAlpha(0.04f)
-    val deepPurpleShadow = deepPurple.dim(0.3f).withAlpha(0.15f)
+    val pageBackgroundFaint = deepPurple.shade(0.9f).withAlpha(0.08f)
+    val pageBackgroundFainter = deepPurple.shade(0.9f).withAlpha(0.04f)
+    val deepPurpleShadow = deepPurple.shade(0.3f).withAlpha(0.15f)
     val lavenderGradient = lavender.withAlpha(0.18f)
     val cosmicBlueGradient = cosmicBlue.withAlpha(0.26f)
 
