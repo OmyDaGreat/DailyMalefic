@@ -1,5 +1,5 @@
 [versions]
-jetbrains-compose = "1.12.1"
+jetbrains-compose = "1.13.0"
 kobweb = "0.26.0"
 kotlin = "2.5.0"
 kutint = "1.0.1"
