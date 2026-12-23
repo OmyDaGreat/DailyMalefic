@@ -26,6 +26,7 @@ application {
 
 repositories {
     mavenCentral()
+    google()
     maven("https://maven.toastbits.dev")
 }
 
@@ -34,7 +35,7 @@ tasks {
         compilerOptions {
             allWarningsAsErrors = false
             jvmTarget.set(JVM_25)
-            freeCompilerArgs.add("-Xjvm-default=all")
+            jvmDefault.set(org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY)
         }
     }
 

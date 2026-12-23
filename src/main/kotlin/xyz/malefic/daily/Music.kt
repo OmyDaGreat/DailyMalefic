@@ -3,6 +3,7 @@ package xyz.malefic.daily
 import dev.toastbits.ytmkt.endpoint.SearchType
 import dev.toastbits.ytmkt.impl.youtubei.YoutubeiApi
 import dev.toastbits.ytmkt.model.external.mediaitem.YtmSong
+import sh.syk.kmpresources.library.model.Locale
 
 /**
  * Music-related helpers for YouTube Music integration.
@@ -14,7 +15,7 @@ object Music {
     /**
      * Shared YouTube Music API client configured with the `en-US` locale.
      */
-    val ytm = YoutubeiApi("en-US")
+    val ytm = YoutubeiApi(Locale.parse("en-US"))
 
     /**
      * Searches YouTube Music for the given query and returns the first song match.

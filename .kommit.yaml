@@ -1,0 +1,37 @@
+types:
+  - feat: A new feature
+  - fix: A bug fix
+  - docs: Documentation only changes
+  - refactor: A code change that deals with style, structure, or organization of code
+  - chore: Changes dealing with configuration and other non-code files
+  - ci: Changes to CI configuration files and scripts (GitHub Actions)
+  - test: Adding missing tests or correcting existing tests
+
+scopes:
+  all:
+    - api
+    - entry
+    - music
+    - storage
+    - auth
+    - tests
+  chore:
+    - deps
+    - gradle
+    - docker
+    - github
+    - readme
+    - kommit
+  ci:
+    - actions
+    - docker
+  docs:
+    - readme
+
+options:
+  stageMode: review
+  autoPush: true
+  allowBreakingChanges: true # Projects consume the REST API
+  allowIssues: true
+  allowCustomScopes: true # History has plenty of one-off scopes
+  allowEmptyScopes: true # Implies project-wide scope
