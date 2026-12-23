@@ -54,7 +54,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
 
     implementation(libs.ytm.api) {
-        exclude(group = "com.github.teamnewpipe.NewPipeExtractor", module = "NewPipeExtractor")
+        exclude(group = "org.jetbrains.compose.components", module = "components-ui-tooling-preview")
     }
 
     testImplementation(libs.http4k.testing)
