@@ -1,10 +1,9 @@
 package xyz.malefic.liner
 
-import com.fasterxml.jackson.databind.SerializationFeature
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
-import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
+import kotlinx.datetime.LocalDate
+import xyz.malefic.liner.model.Entry
+import xyz.malefic.liner.model.LinerJson
 import java.io.File
-import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -17,11 +16,6 @@ class EntryStorage(
 ) {
     private val historyFile = File("$storageDir/entry_history.json")
     private val maxID = AtomicLong(0)
-    private val mapper =
-        jacksonObjectMapper()
-            .registerModule(JavaTimeModule())
-            .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-
     private val historyComparator = compareBy<Entry>({ it.date }, { it.id })
 
     init {
@@ -45,7 +39,7 @@ class EntryStorage(
 
         if (changed) {
             history.sortWith(historyComparator)
-            mapper.writeValue(historyFile, history)
+            writeHistory(history)
         }
     }
 
@@ -78,7 +72,7 @@ class EntryStorage(
         }
 
         history.sortWith(historyComparator)
-        mapper.writeValue(historyFile, history)
+        writeHistory(history)
         return savedEntry
     }
 
@@ -89,7 +83,7 @@ class EntryStorage(
      */
     fun loadHistory(): List<Entry> =
         if (historyFile.exists()) {
-            mapper.readValue(historyFile, mapper.typeFactory.constructCollectionType(List::class.java, Entry::class.java))
+            LinerJson.decodeFromString<List<Entry>>(historyFile.readText())
         } else {
             emptyList()
         }
@@ -141,8 +135,12 @@ class EntryStorage(
         val removed = history.removeIf { it.id == id }
         if (removed) {
             history.sortWith(historyComparator)
-            mapper.writeValue(historyFile, history)
+            writeHistory(history)
         }
         return removed
+    }
+
+    private fun writeHistory(history: List<Entry>) {
+        historyFile.writeText(LinerJson.encodeToString(history))
     }
 }

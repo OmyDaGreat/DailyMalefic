@@ -4,6 +4,8 @@ import dev.toastbits.ytmkt.endpoint.SearchType
 import dev.toastbits.ytmkt.impl.youtubei.YoutubeiApi
 import dev.toastbits.ytmkt.model.external.mediaitem.YtmSong
 import sh.syk.kmpresources.library.model.Locale
+import xyz.malefic.liner.model.EntrySong
+import xyz.malefic.liner.model.EntrySongArtist
 
 /**
  * Music-related helpers for YouTube Music integration.

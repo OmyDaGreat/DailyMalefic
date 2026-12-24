@@ -39,6 +39,7 @@ import com.varabyte.kobweb.core.Page
 import com.varabyte.kobweb.silk.components.layout.SimpleGrid
 import com.varabyte.kobweb.silk.components.layout.numColumns
 import kotlinx.coroutines.launch
+import kotlinx.datetime.LocalDate
 import org.jetbrains.compose.web.attributes.InputType
 import org.jetbrains.compose.web.attributes.placeholder
 import org.jetbrains.compose.web.css.AnimationTimingFunction
@@ -53,8 +54,7 @@ import org.jetbrains.compose.web.dom.H3
 import org.jetbrains.compose.web.dom.Input
 import org.jetbrains.compose.web.dom.Text
 import org.jetbrains.compose.web.dom.TextArea
-import xyz.malefic.mournal.api.Entry
-import xyz.malefic.mournal.api.EntryPayload
+import xyz.malefic.liner.model.Entry
 import xyz.malefic.mournal.api.MainApi
 import xyz.malefic.mournal.api.readSavedApiKey
 import xyz.malefic.mournal.api.saveApiKey
@@ -218,15 +218,17 @@ fun ManagePage() {
                                 scope.launch {
                                     error = null
                                     status = null
-                                    val payload =
-                                        EntryPayload(
-                                            id = editingEntryId?.toString(),
-                                            author = formAuthor.trim(),
-                                            text = formText.trim(),
-                                            date = formDate.trim(),
-                                            songQuery = formSongQuery.trim().ifBlank { null },
-                                        )
-                                    runCatching { MainApi.upsertEntry(payload, activeApiKey.trim()) }
+                                    runCatching {
+                                        val entry =
+                                            Entry(
+                                                id = editingEntryId ?: 0L,
+                                                author = formAuthor.trim(),
+                                                text = formText.trim(),
+                                                date = LocalDate.parse(formDate.trim()),
+                                                songQuery = formSongQuery.trim().ifBlank { null },
+                                            )
+                                        MainApi.upsertEntry(entry, activeApiKey.trim())
+                                    }
                                         .onSuccess { saved ->
                                             if (formSongQuery.isNotBlank() && saved.song == null) {
                                                 status = "Saved #${saved.id}, but the song was not found."
@@ -271,7 +273,7 @@ fun ManagePage() {
                                         editingEntryId = entry.id
                                         formAuthor = entry.author
                                         formText = entry.text
-                                        formDate = entry.date
+                                        formDate = entry.date.toString()
                                         formSongQuery = entry.song?.name ?: ""
                                         status = "Loaded #${entry.id}."
                                         error = null

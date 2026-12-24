@@ -36,7 +36,7 @@ import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.Span
 import org.jetbrains.compose.web.dom.Text
-import xyz.malefic.mournal.api.Entry
+import xyz.malefic.liner.model.Entry
 import xyz.malefic.mournal.api.MainApi
 import xyz.malefic.mournal.components.EntryCard
 import xyz.malefic.mournal.components.EntryCardVariant
@@ -136,7 +136,7 @@ fun HomePage() {
                             .margin(0.px)
                             .fontWeight(350)
                             .letterSpacing(.02.em),
-                        entries.first().date,
+                        entries.first().date.toString(),
                     )
 
                     Column(

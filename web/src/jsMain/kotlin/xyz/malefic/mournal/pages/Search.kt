@@ -41,7 +41,7 @@ import org.jetbrains.compose.web.css.px
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.Input
 import org.jetbrains.compose.web.dom.Text
-import xyz.malefic.mournal.api.Entry
+import xyz.malefic.liner.model.Entry
 import xyz.malefic.mournal.api.MainApi
 import xyz.malefic.mournal.components.EntryCard
 import xyz.malefic.mournal.components.EntryCardVariant
@@ -76,14 +76,14 @@ fun SearchPage() {
                 entry.id.toString().contains(normalizedQuery) ||
                     entry.author.lowercase().contains(normalizedQuery) ||
                     entry.text.lowercase().contains(normalizedQuery) ||
-                    entry.date.lowercase().contains(normalizedQuery) ||
+                    entry.date.toString().contains(normalizedQuery) ||
                     (
                         entry.song
                             ?.name
                             ?.lowercase()
                             ?.contains(normalizedQuery) == true
                     ) ||
-                    (entry.song?.artists?.any { it.name.lowercase().contains(normalizedQuery) } == true)
+                    (entry.song?.artists?.any { it.name?.lowercase()?.contains(normalizedQuery) == true } == true)
             }
         }
 

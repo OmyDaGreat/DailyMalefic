@@ -3,6 +3,7 @@ import com.varabyte.kobweb.gradle.application.util.configAsKobwebApplication
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.compose.compiler)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.kobweb.application)
 }
 
@@ -22,6 +23,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
+            implementation(project(":shared"))
             implementation(libs.bundles.compose)
             implementation(libs.bundles.kobweb)
             implementation(libs.bundles.silk.icons)

@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Liner"
 
-include(":server", ":web")
+include(":shared", ":server", ":web")

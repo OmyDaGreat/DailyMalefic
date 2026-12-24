@@ -17,7 +17,8 @@ import com.varabyte.kobweb.compose.ui.modifiers.lineHeight
 import com.varabyte.kobweb.compose.ui.modifiers.margin
 import org.jetbrains.compose.web.css.em
 import org.jetbrains.compose.web.css.px
-import xyz.malefic.mournal.api.Entry
+import xyz.malefic.liner.model.Entry
+import xyz.malefic.liner.model.EntrySongArtist
 import xyz.malefic.mournal.styles.GalaxyTheme
 
 enum class EntryCardVariant {
@@ -51,7 +52,7 @@ fun EntryCard(
                         .fontSize(13.px)
                         .fontWeight(350)
                         .letterSpacing(.04.em),
-                    entry.date,
+                    entry.date.toString(),
                 )
             }
 
@@ -84,10 +85,7 @@ fun EntryCard(
                     .fontSize(13.px)
                     .fontWeight(500)
                     .letterSpacing(.01.em),
-                "♪ ${song.name} — ${
-                    song.artists.joinToString { it.name }
-                        .replaceAfterLast(", ", " & ${entry.song.artists.last()}")
-                }",
+                "♪ " + listOf(song.name.orEmpty(), formatArtists(song.artists)).filter { it.isNotBlank() }.joinToString(" — "),
             )
         }
 
@@ -98,5 +96,15 @@ fun EntryCard(
                 }
             }
         }
+    }
+}
+
+/** Formats artist names as "A", "A & B" or "A, B & C", skipping artists without a name. */
+internal fun formatArtists(artists: List<EntrySongArtist>): String {
+    val names = artists.mapNotNull { it.name?.takeIf(String::isNotBlank) }
+    return when (names.size) {
+        0 -> ""
+        1 -> names.single()
+        else -> names.dropLast(1).joinToString(", ") + " & " + names.last()
     }
 }

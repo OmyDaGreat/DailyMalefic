@@ -1,45 +1,39 @@
 package xyz.malefic.mournal.api
 
-import kotlin.js.json
+import xyz.malefic.liner.model.Entry
+import xyz.malefic.liner.model.LinerJson
 
 object MainApi {
-    private const val DAILY_MALEFIC_API_URL = "https://daily.malefic.xyz/api"
+    private const val LINER_API_URL = "https://daily.malefic.xyz/api"
 
-    suspend fun getLatestEntries(): List<Entry> = getEntries("${DAILY_MALEFIC_API_URL}/entries?latest=true")
+    suspend fun getLatestEntries(): List<Entry> = getEntries("$LINER_API_URL/entries?latest=true")
 
-    suspend fun getAllEntries(): List<Entry> = getEntries("${DAILY_MALEFIC_API_URL}/entries")
+    suspend fun getAllEntries(): List<Entry> = getEntries("$LINER_API_URL/entries")
 
+    /** Creates [entry] when its id is 0, otherwise updates the entry with that id. */
     suspend fun upsertEntry(
-        payload: EntryPayload,
+        entry: Entry,
         apiKey: String,
     ): Entry {
-        val body =
-            JSON.stringify(
-                json(
-                    "author" to payload.author,
-                    "text" to payload.text,
-                    "date" to payload.date,
-                    "songQuery" to payload.songQuery,
-                ),
-            )
+        val body = LinerJson.encodeToString(entry)
         val response =
-            if (payload.id == null) {
+            if (entry.id == 0L) {
                 request(
-                    url = "${DAILY_MALEFIC_API_URL}/entries",
+                    url = "$LINER_API_URL/entries",
                     method = "POST",
                     body = body,
                     apiKey = apiKey,
                 )
             } else {
                 request(
-                    url = "${DAILY_MALEFIC_API_URL}/entries/${payload.id}",
+                    url = "$LINER_API_URL/entries/${entry.id}",
                     method = "PUT",
                     body = body,
                     apiKey = apiKey,
                 )
             }
         return when (response.status) {
-            200, 201 -> parseEntry(response.body)
+            200, 201 -> LinerJson.decodeFromString<Entry>(response.body)
             else -> throwApiError(response.status, response.body)
         }
     }
@@ -50,7 +44,7 @@ object MainApi {
     ) {
         val response =
             request(
-                url = "${DAILY_MALEFIC_API_URL}/entries/$id",
+                url = "$LINER_API_URL/entries/$id",
                 method = "DELETE",
                 apiKey = apiKey,
             )
@@ -64,7 +58,7 @@ object MainApi {
 private suspend fun getEntries(url: String): List<Entry> {
     val response = request(url)
     return when (response.status) {
-        200 -> parseEntries(response.body)
+        200 -> LinerJson.decodeFromString<List<Entry>>(response.body)
         else -> throwApiError(response.status, response.body)
     }
 }

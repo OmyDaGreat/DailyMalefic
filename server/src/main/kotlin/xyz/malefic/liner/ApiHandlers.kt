@@ -12,6 +12,7 @@ import org.http4k.core.Status.Companion.UNAUTHORIZED
 import org.http4k.core.with
 import org.http4k.lens.LensFailure
 import org.http4k.routing.path
+import xyz.malefic.liner.model.Entry
 
 /**
  * Validates an API key from the request header against the configured API key.
@@ -244,13 +245,15 @@ private fun isUnauthorized(
  * @param entry The entry to normalize
  * @return A new entry with normalized song information and cleared songQuery
  */
-private fun normalizeSong(entry: Entry): Entry =
-    if (!entry.songQuery.isNullOrBlank()) {
+private fun normalizeSong(entry: Entry): Entry {
+    val query = entry.songQuery
+    return if (!query.isNullOrBlank()) {
         val foundSong =
             runBlocking {
-                Music.search(entry.songQuery)
+                Music.search(query)
             }
         entry.copy(song = foundSong?.toEntrySong(), songQuery = null)
     } else {
         entry.copy(songQuery = null)
     }
+}

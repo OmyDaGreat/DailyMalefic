@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
     application
 }
 
@@ -36,9 +37,9 @@ tasks {
 }
 
 dependencies {
+    implementation(project(":shared"))
     implementation(platform(libs.http4k.bom))
     implementation(libs.bundles.http4k)
-    implementation(libs.jackson.datatype.jsr310)
     implementation(libs.kotlinx.coroutines.core)
 
     implementation(libs.ytm.api) {

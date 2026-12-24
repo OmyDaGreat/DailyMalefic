@@ -17,6 +17,8 @@ import org.http4k.kotest.shouldHaveStatus
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
+import xyz.malefic.liner.model.Entry
+import java.io.File
 import java.nio.file.Path
 
 class LinerTest {
@@ -239,5 +241,37 @@ class LinerTest {
         retrievedEntry.author shouldBe "Author"
         retrievedEntry.text shouldBe "Entry with explicit null songQuery"
         retrievedEntry.songQuery shouldBe null
+    }
+
+    @Test
+    fun `Post entry with missing author returns bad request`() {
+        val postResponse =
+            testApp(
+                Request(POST, "/api/entries")
+                    .body("""{"text":"Entry without an author"}"""),
+            )
+
+        postResponse shouldHaveStatus BAD_REQUEST
+        storage.loadHistory().isEmpty() shouldBe true
+    }
+
+    @Test
+    fun `History written by the Jackson-based server still loads`() {
+        File(tempDir.toFile(), "entry_history.json").writeText(
+            """
+            [
+              {"id":1,"author":"A","text":"With song","date":"2026-05-11",
+               "song":{"id":"s1","name":"Song","artists":[{"id":"a1","name":"Artist"}]}},
+              {"author":"B","text":"Saved before ids existed","date":"2026-05-12"}
+            ]
+            """.trimIndent(),
+        )
+
+        val history = EntryStorage(tempDir.toString()).loadHistory()
+
+        history.size shouldBe 2
+        history[0].song?.artists?.single()?.name shouldBe "Artist"
+        history[1].id shouldBe 2L
+        history[1].date.toString() shouldBe "2026-05-12"
     }
 }
