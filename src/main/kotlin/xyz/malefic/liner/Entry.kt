@@ -1,4 +1,4 @@
-package xyz.malefic.daily
+package xyz.malefic.liner
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties
 import com.fasterxml.jackson.annotation.JsonInclude

@@ -1,4 +1,4 @@
-package xyz.malefic.daily
+package xyz.malefic.liner
 
 import dev.toastbits.ytmkt.endpoint.SearchType
 import dev.toastbits.ytmkt.impl.youtubei.YoutubeiApi

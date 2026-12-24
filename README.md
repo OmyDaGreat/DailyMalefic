@@ -1,4 +1,4 @@
-# DailyMalefic
+# Liner
 
 A lightweight REST API service for managing daily journal entries with history tracking, music integration, and API key authentication.
 
@@ -19,11 +19,11 @@ export API_KEY=your-secret-key   # optional
 docker compose up --build
 ```
 
-Or pull and run the `maleficmarauder/dailymalefic` image directly from Docker Hub:
+Or pull and run the `maleficmarauder/liner` image directly from Docker Hub:
 
 ```bash
-docker pull maleficmarauder/dailymalefic
-docker run -p 7290:7290 -e API_KEY=your-secret-key -v entry_data:/data maleficmarauder/dailymalefic
+docker pull maleficmarauder/liner
+docker run -p 7290:7290 -e API_KEY=your-secret-key -v entry_data:/data maleficmarauder/liner
 ```
 
 These both start the app on port `7290`, mount `entry_data` to `/data`, and pass `API_KEY` through if you set it.

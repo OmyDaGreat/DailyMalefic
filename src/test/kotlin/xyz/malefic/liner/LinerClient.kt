@@ -1,4 +1,4 @@
-package xyz.malefic.daily
+package xyz.malefic.liner
 
 import org.http4k.client.OkHttp
 import org.http4k.core.HttpHandler

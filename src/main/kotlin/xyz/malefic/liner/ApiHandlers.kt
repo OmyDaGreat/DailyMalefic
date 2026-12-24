@@ -1,4 +1,4 @@
-package xyz.malefic.daily
+package xyz.malefic.liner
 
 import kotlinx.coroutines.runBlocking
 import org.http4k.core.HttpHandler

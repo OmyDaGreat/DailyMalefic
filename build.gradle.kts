@@ -1,3 +1,4 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
 import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
@@ -21,7 +22,7 @@ kotlin {
 }
 
 application {
-    mainClass = "xyz.malefic.daily.DailyMaleficKt"
+    mainClass = "xyz.malefic.liner.LinerKt"
 }
 
 repositories {
@@ -35,7 +36,7 @@ tasks {
         compilerOptions {
             allWarningsAsErrors = false
             jvmTarget.set(JVM_25)
-            jvmDefault.set(org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY)
+            jvmDefault.set(NO_COMPATIBILITY)
         }
     }
 

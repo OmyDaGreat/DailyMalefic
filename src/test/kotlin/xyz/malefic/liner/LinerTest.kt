@@ -1,4 +1,4 @@
-package xyz.malefic.daily
+package xyz.malefic.liner
 
 import io.kotest.matchers.shouldBe
 import org.http4k.core.HttpHandler
@@ -19,7 +19,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.nio.file.Path
 
-class DailyMaleficTest {
+class LinerTest {
     @TempDir
     lateinit var tempDir: Path
 
