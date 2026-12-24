@@ -1,44 +1,47 @@
+# Liner's Conventional Commit configuration (server, web and shared modules)
+
 types:
   - feat: A new feature
   - fix: A bug fix
   - docs: Documentation only changes
   - refactor: A code change that deals with style, structure, or organization of code
+  - test: Adding missing tests or correcting existing tests
   - chore: Changes dealing with configuration and other non-code files
   - ci: Changes to CI configuration files and scripts (GitHub Actions)
-  - test: Adding missing tests or correcting existing tests
 
 scopes:
   all:
-    # modules
-    - server
-    - web
-    - shared
+    # modules, for changes that span a whole module
+    - server   # the Liner REST server (server/)
+    - web      # Mournal, the Kobweb site (web/)
+    - shared   # models and LinerJson shared by server and web (shared/)
     # server
-    - api
-    - entry
-    - music
-    - storage
-    - auth
-    - tests
+    - api      # routes, handlers and the HTTP contract
+    - entry    # entry model and entry handling
+    - music    # YouTube Music lookup
+    - storage  # entry history persistence
+    - auth     # API key checks
+    - tests    # server test suite
     # web
-    - index
-    - manage
-    - search
-    - navbar
-    - ui
-    - theme
+    - index    # home page
+    - manage   # create, edit and delete page
+    - search   # search page
+    - navbar   # side navigation layout
+    - ui       # shared components
+    - theme    # GalaxyTheme colors and styles
   chore:
-    - deps
-    - gradle
-    - docker
-    - actions
-    - github
-    - readme
-    - kommit
+    - deps     # dependency updates (Renovate)
+    - gradle   # build scripts, wrapper and version catalog
+    - docker   # Dockerfile and compose file
+    - actions  # GitHub Actions workflows
+    - github   # other .github configuration
+    - git      # .gitignore and other git config
+    - readme   # README files
+    - kommit   # this file
   ci:
-    - actions
-    - docker
-    - pages
+    - actions  # build check
+    - docker   # image build and publish
+    - pages    # Mournal's GitHub Pages deploy
   docs:
     - readme
 
@@ -47,5 +50,6 @@ options:
   autoPush: true
   allowBreakingChanges: true # Projects consume the REST API
   allowIssues: true
+  allowBody: true
   allowCustomScopes: true # History has plenty of one-off scopes
   allowEmptyScopes: true # Implies project-wide scope
