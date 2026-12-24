@@ -1,55 +1,50 @@
-# Liner's Conventional Commit configuration (server, web and shared modules)
+# Liner's Conventional Commit configuration
 
 types:
   - feat: A new feature
   - fix: A bug fix
-  - docs: Documentation only changes
-  - refactor: A code change that deals with style, structure, or organization of code
+  - refactor: A code change that neither fixes a bug nor adds a feature
+  - perf: A code change that improves performance
   - test: Adding missing tests or correcting existing tests
-  - chore: Changes dealing with configuration and other non-code files
-  - ci: Changes to CI configuration files and scripts (GitHub Actions)
+  - docs: Documentation only changes
+  - build: Gradle, dependencies, and the Docker image
+  - ci: GitHub Actions workflows
+  - chore: Repository housekeeping that isn't build or CI
 
 scopes:
   all:
-    # modules, for changes that span a whole module
-    - server   # the Liner REST server (server/)
-    - web      # Mournal, the Kobweb site (web/)
-    - shared   # models and LinerJson shared by server and web (shared/)
-    # server
-    - api      # routes, handlers and the HTTP contract
-    - entry    # entry model and entry handling
-    - music    # YouTube Music lookup
-    - storage  # entry history persistence
-    - auth     # API key checks
-    - tests    # server test suite
-    # web
-    - index    # home page
-    - manage   # create, edit and delete page
-    - search   # search page
-    - navbar   # side navigation layout
-    - ui       # shared components
-    - theme    # GalaxyTheme colors and styles
-  chore:
-    - deps     # dependency updates (Renovate)
-    - gradle   # build scripts, wrapper and version catalog
-    - docker   # Dockerfile and compose file
-    - actions  # GitHub Actions workflows
-    - github   # other .github configuration
-    - git      # .gitignore and other git config
-    - readme   # README files
-    - kommit   # this file
+    - server           # Liner as a whole
+    - server/api       # routes, handlers and the HTTP contract
+    - server/storage   # entry history persistence
+    - server/music     # YouTube Music lookup
+    - server/auth      # API key checks
+    - web              # Mournal as a whole
+    - web/home         # home page (latest entries)
+    - web/search       # search page
+    - web/manage       # create, edit and delete page
+    - web/layout       # navigation and page frame
+    - web/ui           # shared components
+    - web/theme        # GalaxyTheme colors and styles
+    - shared           # models and LinerJson, the API's JSON format
+  build:
+    - gradle           # build scripts, wrapper, version catalog
+    - deps             # dependency updates
+    - docker           # Dockerfile and compose file
   ci:
-    - actions  # build check
-    - docker   # image build and publish
-    - pages    # Mournal's GitHub Pages deploy
+    - build            # build check
+    - docker           # image publish
+    - pages            # Mournal's Pages deploy
+  chore:
+    - kommit           # this file
+    - git              # .gitignore, .editorconfig
   docs:
     - readme
 
 options:
   stageMode: review
   autoPush: true
-  allowBreakingChanges: true # Projects consume the REST API
+  allowBreakingChanges: true # Projects consume mournal's api
   allowIssues: true
   allowBody: true
-  allowCustomScopes: true # History has plenty of one-off scopes
+  allowCustomScopes: false # Add new scopes above if necessary
   allowEmptyScopes: true # Implies project-wide scope
