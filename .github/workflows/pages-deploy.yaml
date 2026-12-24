@@ -1,8 +1,15 @@
-name: Deploy Site to GitHub Pages
+name: Deploy Mournal to GitHub Pages
 
 on:
   push:
     branches: [ "main" ]
+    paths:
+      - "web/**"
+      - "shared/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/pages-deploy.yaml"
 
   workflow_dispatch:
 
@@ -22,9 +29,6 @@ jobs:
       run:
         shell: bash
 
-    env:
-      KOBWEB_CLI_VERSION: 0.9.21
-
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -35,9 +39,12 @@ jobs:
           distribution: temurin
           java-version: 27
 
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
       - name: Query Browser Cache ID
         id: browser-cache-id
-        run: echo "value=$(./gradlew -q :site:kobwebBrowserCacheId)" >> $GITHUB_OUTPUT
+        run: echo "value=$(./gradlew -q :web:kobwebBrowserCacheId)" >> $GITHUB_OUTPUT
 
       - name: Cache Browser Dependencies
         uses: actions/cache@v6
@@ -46,29 +53,26 @@ jobs:
           path: ~/.cache/ms-playwright
           key: ${{ runner.os }}-playwright-${{ steps.browser-cache-id.outputs.value }}
 
-      - name: Fetch kobweb
-        uses: robinraju/release-downloader@v1.13
-        with:
-          repository: "varabyte/kobweb-cli"
-          tag: "v${{ env.KOBWEB_CLI_VERSION }}"
-          fileName: "kobweb-${{ env.KOBWEB_CLI_VERSION }}.zip"
-          tarBall: false
-          zipBall: false
+      # Runs the export through Gradle directly instead of the kobweb CLI, so a
+      # failed export fails the job instead of deploying a broken site.
+      - name: Export site
+        run: >-
+          ./gradlew :web:kobwebExport
+          -PkobwebReuseServer=false
+          -PkobwebEnv=DEV
+          -PkobwebRunLayout=STATIC
+          -PkobwebBuildTarget=RELEASE
+          -PkobwebExportLayout=STATIC
 
-      - name: Unzip kobweb
-        run: unzip kobweb-${{ env.KOBWEB_CLI_VERSION }}.zip
-
-      - name: Run export
-        run: |
-          cd site
-          timeout 3m ../kobweb-${{ env.KOBWEB_CLI_VERSION }}/bin/kobweb export --layout static --notty || true
-          pkill -f "kobweb" || true
-          sleep 2
+      # The export leaves the Kobweb server it started running.
+      - name: Stop Kobweb server
+        if: always()
+        run: ./gradlew :web:kobwebStop
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: ./site/.kobweb/site
+          path: ./web/.kobweb/site
 
   deploy:
     environment:
