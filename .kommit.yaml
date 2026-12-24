@@ -9,22 +9,36 @@ types:
 
 scopes:
   all:
+    # modules
+    - server
+    - web
+    - shared
+    # server
     - api
     - entry
     - music
     - storage
     - auth
     - tests
+    # web
+    - index
+    - manage
+    - search
+    - navbar
+    - ui
+    - theme
   chore:
     - deps
     - gradle
     - docker
+    - actions
     - github
     - readme
     - kommit
   ci:
     - actions
     - docker
+    - pages
   docs:
     - readme
 
