@@ -1,21 +1,31 @@
 [versions]
 kotlin = "2.5.0"
+coroutines = "1.11.0"
+kotlinx-serialization = "1.13.0"
+kotlinx-datetime = "0.9.1"
+
+# server
 http4k = "6.61.0.0"
-jackson = "2.23.1"
 junit = "6.1.3"
 ytm = "0.6.1"
-coroutines = "1.11.0"
+
+# web
+jetbrains-compose = "1.13.0"
+kobweb = "0.26.0"
+kutint = "2.1.0"
 
 [libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinx-serialization" }
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinx-datetime" }
+
+# server
 http4k-bom = { module = "org.http4k:http4k-bom", version.ref = "http4k" }
 http4k-client = { module = "org.http4k:http4k-client-okhttp" }
 http4k-config = { module = "org.http4k:http4k-config" }
 http4k-core = { module = "org.http4k:http4k-core" }
-http4k-format = { module = "org.http4k:http4k-format-jackson" }
 http4k-server = { module = "org.http4k:http4k-server-undertow" }
 http4k-testing = { module = "org.http4k:http4k-testing-kotest" }
-
-jackson-datatype-jsr310 = { module = "com.fasterxml.jackson.datatype:jackson-datatype-jsr310", version.ref = "jackson" }
 
 junit-jupiter-api = { module = "org.junit.jupiter:junit-jupiter-api", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit" }
@@ -23,15 +33,28 @@ junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher
 
 ytm-api = { group = "dev.toastbits", name = "ytm-kt", version.ref = "ytm" }
 
-kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+# web
+compose-html-core = { module = "org.jetbrains.compose.html:html-core", version.ref = "jetbrains-compose" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "jetbrains-compose" }
+kobweb-core = { module = "com.varabyte.kobweb:kobweb-core", version.ref = "kobweb" }
+kobweb-silk = { module = "com.varabyte.kobweb:kobweb-silk", version.ref = "kobweb" }
+silk-icons-fa = { module = "com.varabyte.kobwebx:silk-icons-fa", version.ref = "kobweb" }
+silk-icons-mdi = { module = "com.varabyte.kobwebx:silk-icons-mdi", version.ref = "kobweb" }
+kutint = { module = "xyz.malefic:kutint", version.ref = "kutint" }
 
 [plugins]
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kobweb-application = { id = "com.varabyte.kobweb.application", version.ref = "kobweb" }
 
 [bundles]
 http4k = [
     "http4k-config",
     "http4k-core",
-    "http4k-format",
     "http4k-server",
 ]
+kobweb = ["kobweb-core", "kobweb-silk"]
+compose = ["compose-html-core", "compose-runtime"]
+silk-icons = ["silk-icons-fa", "silk-icons-mdi"]

@@ -1,0 +1,86 @@
+name: Deploy Mournal to GitHub Pages
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "web/**"
+      - "shared/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+      - ".github/workflows/pages-deploy.yaml"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 27
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Query Browser Cache ID
+        id: browser-cache-id
+        run: echo "value=$(./gradlew -q :web:kobwebBrowserCacheId)" >> $GITHUB_OUTPUT
+
+      - name: Cache Browser Dependencies
+        uses: actions/cache@v6
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ steps.browser-cache-id.outputs.value }}
+
+      # Runs the export through Gradle directly instead of the kobweb CLI, so a
+      # failed export fails the job instead of deploying a broken site.
+      - name: Export site
+        run: >-
+          ./gradlew :web:kobwebExport
+          -PkobwebReuseServer=false
+          -PkobwebEnv=DEV
+          -PkobwebRunLayout=STATIC
+          -PkobwebBuildTarget=RELEASE
+          -PkobwebExportLayout=STATIC
+
+      # The export leaves the Kobweb server it started running.
+      - name: Stop Kobweb server
+        if: always()
+        run: ./gradlew :web:kobwebStop
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./web/.kobweb/site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: export
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

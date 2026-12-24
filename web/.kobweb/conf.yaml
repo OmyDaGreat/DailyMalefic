@@ -1,0 +1,14 @@
+site:
+  title: "Mournal"
+
+server:
+  files:
+    dev:
+      contentRoot: "build/processedResources/js/main/public"
+      script: "build/kotlin-webpack/js/developmentExecutable/mournal.js"
+      api: "build/libs/mournal.jar"
+    prod:
+      script: "build/kotlin-webpack/js/productionExecutable/mournal.js"
+      siteRoot: ".kobweb/site"
+
+  port: 8080

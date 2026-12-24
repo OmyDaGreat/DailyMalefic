@@ -10,11 +10,30 @@ A lightweight REST API service for managing daily journal entries with history t
 - **API Key Authentication**: Secure write endpoints (`POST`, `PUT`, `DELETE`) with API key authentication
 - **Persistence**: File-based storage with automatic initialization
 
-## Docker
+## Repository layout
 
-Use the included `docker-compose.yml`:
+This repository holds the Liner server and Mournal, its reference web client, as modules of one Gradle build:
+
+| Module | What it is |
+|---|---|
+| [`server/`](server) | The Liner REST API ([http4k](https://www.http4k.org/)), published as a Docker image |
+| [`web/`](web) | [Mournal](web/README.md), a [Kobweb](https://kobweb.varabyte.com/) site that runs on Liner, deployed to GitHub Pages |
+| [`shared/`](shared) | Kotlin Multiplatform models (`Entry`, `EntrySong`, `EntrySongArtist`) and `LinerJson`, the API's JSON format, used by both |
+
+Common tasks from the repository root:
 
 ```bash
+./gradlew build                 # build and test everything
+./gradlew :server:test          # server tests only
+```
+
+## Docker
+
+Use the `docker-compose.yml` in `server/`. The image packages the server distribution, so build that first:
+
+```bash
+./gradlew :server:distZip
+cd server
 export API_KEY=your-secret-key   # optional
 docker compose up --build
 ```

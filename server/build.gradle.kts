@@ -1,0 +1,54 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
+
+plugins {
+    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
+    application
+}
+
+kotlin {
+    jvmToolchain(25)
+}
+
+application {
+    mainClass = "xyz.malefic.liner.LinerKt"
+    applicationName = "Liner"
+}
+
+distributions {
+    main {
+        distributionBaseName = "Liner"
+    }
+}
+
+tasks {
+    withType<KotlinJvmCompile>().configureEach {
+        compilerOptions {
+            jvmTarget.set(JVM_25)
+            jvmDefault.set(NO_COMPATIBILITY)
+        }
+    }
+
+    withType<Test> {
+        useJUnitPlatform()
+    }
+}
+
+dependencies {
+    implementation(project(":shared"))
+    implementation(platform(libs.http4k.bom))
+    implementation(libs.bundles.http4k)
+    implementation(libs.kotlinx.coroutines.core)
+
+    implementation(libs.ytm.api) {
+        exclude(group = "org.jetbrains.compose.components", module = "components-ui-tooling-preview")
+    }
+
+    testImplementation(libs.http4k.testing)
+    testImplementation(libs.http4k.client)
+    testImplementation(libs.junit.jupiter.api)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
+}
